@@ -56,6 +56,9 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Image név kisbetűssé alakítása
+        run: echo "IMAGE_LC=${IMAGE_NAME,,}" >> "$GITHUB_ENV"
+
       - name: Image build és push (GHCR)
         uses: docker/build-push-action@v6
         with:
@@ -63,8 +66,8 @@ jobs:
           push: true
           build-args: APP_VERSION=${{ github.sha }}
           tags: |
-            ${{ env.IMAGE_NAME }}:${{ github.sha }}
-            ${{ env.IMAGE_NAME }}:latest
+            ${{ env.IMAGE_LC }}:${{ github.sha }}
+            ${{ env.IMAGE_LC }}:latest
 
   deploy-sandbox:
     name: Telepítés a sandbox környezetbe
