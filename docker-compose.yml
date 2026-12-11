@@ -1,0 +1,8 @@
+services:
+  web:
+    build:
+      context: .
+      args:
+        APP_VERSION: local
+    ports:
+      - "8080:8000"
